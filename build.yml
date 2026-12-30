@@ -9,6 +9,9 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.1.0' }
+      - run: unzip -o MoonKnight-3.2.zip -d project
       - run: gradle build
+        working-directory: project
+      - run: unzip -l project/build/libs/*.jar | grep -E "plugin.yml|MoonKnightPlugin.class"
       - uses: actions/upload-artifact@v4
-        with: { name: MoonKnight, path: build/libs/*.jar }
+        with: { name: MoonKnight, path: project/build/libs/*.jar }
